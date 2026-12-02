@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/deixa-app-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/deixa-app-icon-180.png"><meta name="theme-color" content="#153b36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DEIXA!"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/deixa-app-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/deixa-app-icon-180.png"><meta name="theme-color" content="#272d2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DEIXA!"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>DEIXA! — Jogo de falas</title>
 <style>
 :root{--ink:#182323;--muted:#65716d;--paper:#f4f1e6;--cream:#fffdf5;--line:#dedbcc;--green:#a9d641;--deep:#153b36;--coral:#ef7659;--yellow:#f2c553;--blue:#76bfd0;--shadow:0 20px 50px #18342a20}
@@ -43,6 +43,45 @@ button{font:inherit;color:inherit;cursor:pointer}.app{max-width:1360px;margin:au
 @media(max-width:900px){.cards,.previous-round-popup .cards{grid-template-columns:minmax(0,1fr);gap:7px}.answer-card,.card-inner{min-height:0}.card-inner{padding:8px;column-gap:7px}}
 @media(max-width:680px){.cards,.previous-round-popup .cards{gap:6px}.answer-card,.card-inner{min-height:0}.card-inner{padding:7px;column-gap:6px;row-gap:4px;grid-template-columns:minmax(0,1fr) 3fr minmax(0,1fr)}.card-name{font-size:9px}.card-info{gap:3px}.card-index{font-size:7px;padding:3px 5px}.type-badge{font-size:7px;padding:3px 4px}.card-quote{font-size:11px;line-height:1.4}.card-audio{min-width:0;gap:3px}.card-audio .audio-control{width:100%;min-width:0;min-height:34px;padding:3px}.card-audio .audio-label{display:none}.card-audio .audio-status{max-width:38px;font-size:7px}.card-foot{font-size:7px}}
 @media(max-width:380px){.card-inner{padding:6px;column-gap:5px}.card-art{min-height:60px}.card-audio{min-width:0}.card-audio .audio-control{width:100%;min-width:0;min-height:32px}.card-audio .audio-status{display:none}.card-quote{font-size:10.5px}}
+</style>
+<style id="charcoal-paper-theme">
+:root{--ink:#262b29;--muted:#747a76;--paper:#f2f0e9;--cream:#faf8f1;--line:#d9d7cf;--green:#b8d276;--deep:#272d2b;--coral:#d77c68;--yellow:#d7b95e;--blue:#8aaeb0;--shadow:0 18px 42px #161d1b20}
+body{background:var(--paper);background-image:radial-gradient(#343b3709 .7px,transparent .7px);background-size:8px 8px}
+.brand-mark{background:var(--green);box-shadow:4px 4px 0 #29302e}
+.brand-name,.stage-title{color:var(--ink)}.brand-sub,.stage-caption{color:#747a76}.stage-title .lead{color:#747a76}
+.top-import{border-color:#d5d3ca;background:#faf8f1;color:#343a37}.top-import:hover{background:#e8e6df}
+.streak,.sound-toggle,.round-pill{background:#faf8f1;color:#343a37;border-color:#d9d7cf}
+.arena{background:#272d2b;color:#f5f3eb;box-shadow:0 18px 42px #161d1b24}
+.arena:before{background:radial-gradient(ellipse at 50% -20%,#ffffff08,transparent 55%),radial-gradient(circle at 5% 90%,#b8d27609 0 120px,transparent 121px)}
+.mode-title,.stage-title{ text-shadow:none}.scene-tag{color:#d9ded7}.mode{color:#e1e3dc;border-color:#ffffff27}
+.arena-intro p,.mode-description,.choose-label,.scorebar,.help-tip{color:#d0d4ce}
+.cue,.previous-round-cue{background:#3a403e;color:#f5f3eb;box-shadow:0 3px 0 #1f2422;border:1px solid #555c58}
+.cue-icon{background:#58634f;color:#f5f3eb}.cue-label,.previous-round-cue-label{color:#c4c8bf}.cue-text,.previous-round-cue-text{color:#f5f3eb}.cue-speaker,.previous-round-cue-speaker{color:#c2c7c0}
+.cue-audio{background:#4c5550;color:#f7f5ed;border-color:#68706a;box-shadow:0 2px 0 #202724}
+.cards .answer-card .card-inner,.previous-round-popup .answer-card .card-inner{background:#3a403e;color:#f5f3eb;border-color:#676e69}
+.cards .answer-card:nth-child(2) .card-inner,.cards .answer-card:nth-child(3) .card-inner{border-color:#676e69}
+.answer-card:before{border-color:#ffffff1c}
+.card-art{filter:grayscale(.72) saturate(.45) brightness(.78)}
+.card-index{background:#282e2c;color:#f5f3eb;border:1px solid #ffffff27}
+.card-name,.card-speaker{color:#f5f3eb}.type-badge{background:#515855;color:#f5f3eb}
+.card-quote{color:#f3f1e9}.card-foot{color:#c3c8c2;border-color:#5b625e}
+.answer-card.correct .card-inner{border-color:#b8d276!important;box-shadow:0 0 0 3px #b8d27638}.answer-card.wrong .card-inner{border-color:#d77c68!important}
+.card-feedback{color:#d8e9b2}.scorebar{border-color:#ffffff25}.score-item strong{color:#fbfaf5}.progress-track{background:#ffffff24}.progress-fill{background:#b8d276}
+.btn{border-color:#ffffff36;background:#ffffff0b;color:#f5f3eb}.btn:hover{background:#ffffff19}.btn.primary{background:#b8d276;color:#29312b;border-color:#b8d276;box-shadow:0 3px 0 #788d48}.btn.primary:hover{background:#c8df8d}
+.audio-control{border-color:#69716c;background:#4b524f;color:#f5f3eb}.audio-control.recording{background:#784f45;border-color:#be806e;color:#fff5ee}.audio-status{color:#c4c9c2}
+.assemble-panel{color:#f5f3eb}.assemble-status{color:#d9ded7}.assemble-status strong{color:#d8e9b2}
+.assembled-words{background:#353b39;border-color:#737a75}.word-placeholder{color:#c3c8c2}.word-tile,.assembled-word{background:#4a514e;color:#f5f3eb;border-color:#727a74;box-shadow:0 3px 0 #202624}
+.assembled-word.is-correct{border:2px solid #b8d276;background:#586448;color:#fffdf5}.assembled-word.is-reordered{border:2px solid #d7b95e;background:#645936;color:#fff8df}.assembled-word.is-wrong{border:2px solid #d77c68;background:#674640;color:#fff0ec}
+.toast{background:#353b39;color:#f5f3eb;border:1px solid #59615c;box-shadow:0 12px 28px #1118}
+.panel{background:#303634;color:#f5f3eb;border-color:#454c48;box-shadow:0 5px 18px #1e25221c}.panel .eyebrow,.deck-meta,.sidebar-note{color:#c2c7c0}.section-title,.deck-title{color:#f5f3eb}.deck:hover,.deck.active,.character.selected{background:#414943;border-color:#65715f}.deck-count{color:#c2c7c0}
+.home-overlay{background:#202725d9;color:#f5f3eb}.home-dialog{background:#303634;color:#f5f3eb;border:1px solid #454c48}.home-head{border-color:#4a514d}.home-head p,.import-help,.home-deck-meta{color:#c2c7c0}.home-close{background:#454c49;color:#f5f3eb;border-color:#656d68}.home-deck{background:#3b423f;color:#f5f3eb;border-color:#555d58;box-shadow:0 4px 12px #151a1828}.home-deck:hover{border-color:#a9bc7c;box-shadow:0 9px 18px #151a1838}.home-deck-title{color:#f5f3eb}.empty-decks{border-color:#666e68;color:#c2c7c0}
+.import-pdf{background:#b8d276;color:#29312b}.import-pdf:hover{background:#c8df8d}.import-progress{background:#4b524f}.import-progress i{background:#b8d276}
+.credits-popup{background:#303634;color:#f5f3eb;border-color:#505853}.credits-popup p{color:#f5f3eb}.credits-close{background:#454c49;color:#f5f3eb;border-color:#656d68}.credits-logo{box-shadow:0 0 0 4px #454c49}
+.previous-round-popup{background:#272d2b;color:#f5f3eb;border-color:#525a55}.previous-round-feedback{color:#d8e9b2}.previous-round-close{background:#ffffff0b;color:#f5f3eb;border-color:#ffffff36}.review-previous{color:#d0dfb0}
+@media(max-width:680px){.answer-card:hover{transform:translateY(-1px)}.home-dialog{border-radius:18px}.home-deck{min-height:110px}}
+</style>
+<style id="dark-review-surfaces">
+.review-overlay{background:#202725d9}.review-dialog{background:#303634;color:#f5f3eb;border:1px solid #454c48}.review-head{border-color:#4a514d}.review-head h2{color:#f5f3eb}.review-summary{color:#c2c7c0}.review-row{border-color:#4a514d}.review-speaker{background:#414844;color:#d8e9b2;border:1px solid #59615b;border-radius:7px;padding:7px}.review-text,.scene-select,.character-select{background:#3b423f;color:#f5f3eb;border-color:#626a64}.review-close,.review-btn{background:#454c49;color:#f5f3eb;border:1px solid #656d68}.review-close:hover,.review-btn:hover{background:#555e58}.scene-select-label{color:#c2c7c0}.player-select{color:#f5f3eb}.deck-inline,.scene-inline{background:#3b423f;color:#f5f3eb;border-color:#59615b}.deck-inline:hover,.scene-inline:hover{background:#454d49}
 </style>
 </head>
 <body>
