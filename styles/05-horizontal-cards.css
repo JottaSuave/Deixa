@@ -1,0 +1,19 @@
+
+.cards,.previous-round-popup .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:840px;margin:0 auto}
+.answer-card{min-height:0;width:100%;border-radius:14px;filter:drop-shadow(0 4px 6px #0a19182a);perspective:none}
+.answer-card:hover{transform:translateY(-2px);filter:brightness(1.025) drop-shadow(0 7px 8px #07151042)}
+.card-inner{height:auto;min-height:88px;padding:10px;border-width:2px;border-radius:13px;display:grid;grid-template-columns:minmax(0,1fr) 3fr minmax(0,1fr);grid-template-areas:"art name audio" "art quote audio" "art foot audio";column-gap:10px;row-gap:4px;align-items:center}
+.card-inner:before{inset:4px;border-radius:9px}
+.card-art{grid-area:art;display:grid;height:100%;min-height:68px;align-self:stretch;border-radius:9px;font-size:clamp(20px,4vw,34px)}
+.card-name{grid-area:name;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 8px;margin:0;font-size:11px;line-height:1.2}
+.card-speaker{flex:1 1 auto;min-width:0}
+.card-info{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.card-index{left:5px;top:5px;padding:3px 5px;border-radius:99px;background:#fffdf0d9;color:#425247;font:7px 'DM Mono',ui-monospace,'SFMono-Regular','Consolas',monospace;white-space:nowrap}
+.card-quote{grid-area:quote;display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;font-size:13px;line-height:1.45;margin:0;color:#37413a}
+.card-audio{grid-area:audio;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;min-width:0;margin:0;position:relative;z-index:2}
+.card-audio .audio-control{width:100%;min-width:0;justify-content:center}
+.card-audio .audio-status{max-width:100%;text-align:center}
+.card-foot{grid-area:foot;min-height:10px;margin:0;padding:0;border:0;font-size:8px}
+@media(max-width:900px){.cards,.previous-round-popup .cards{grid-template-columns:minmax(0,1fr);gap:7px}.answer-card,.card-inner{min-height:0}.card-inner{padding:8px;column-gap:7px}}
+@media(max-width:680px){.cards,.previous-round-popup .cards{gap:6px}.answer-card,.card-inner{min-height:0}.card-inner{padding:7px;column-gap:6px;row-gap:4px;grid-template-columns:minmax(0,1fr) 3fr minmax(0,1fr)}.card-name{font-size:9px}.card-info{gap:3px}.card-index{font-size:7px;padding:3px 5px}.type-badge{font-size:7px;padding:3px 4px}.card-quote{font-size:11px;line-height:1.4}.card-audio{min-width:0;gap:3px}.card-audio .audio-control{width:100%;min-width:0;min-height:34px;padding:3px}.card-audio .audio-label{display:none}.card-audio .audio-status{max-width:38px;font-size:7px}.card-foot{font-size:7px}}
+@media(max-width:380px){.card-inner{padding:6px;column-gap:5px}.card-art{min-height:60px}.card-audio{min-width:0}.card-audio .audio-control{width:100%;min-width:0;min-height:32px}.card-audio .audio-status{display:none}.card-quote{font-size:10.5px}}
