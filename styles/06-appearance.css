@@ -60,3 +60,24 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 :root[data-theme="premium-noir"] .mode-title,:root[data-theme="premium-noir"] .stage-title,:root[data-theme="premium-noir"] .arena-intro h1,:root[data-theme="premium-noir"] .section-title,:root[data-theme="premium-noir"] .home-head h1,:root[data-theme="premium-noir"] .review-head h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:.015em}
 :root[data-theme="premium-noir"] .player-select{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.025em}
 :root[data-theme="premium-noir"] .card-speaker{font-family:Georgia,"Times New Roman",serif}
+
+/* Menu principal e indicador da sequência de acertos. */
+.top{justify-content:flex-start;margin-bottom:18px}
+.app-menu{position:fixed;inset:auto;margin:0;top:74px;left:max(18px,calc((100vw - 1240px)/2));width:min(320px,calc(100vw - 28px));max-height:calc(100vh - 92px);overflow:auto;padding:12px;border:1px solid var(--line-dark);border-radius:17px;background:var(--surface-modal);color:var(--text-on-card);box-shadow:0 22px 60px #0007}
+.app-menu::backdrop{background:#10171555;backdrop-filter:blur(2px)}
+.app-menu-head{display:flex;align-items:center;gap:9px;padding:4px 5px 11px;border-bottom:1px solid var(--line-dark);color:var(--text-on-card)}
+.app-menu-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--green);color:var(--accent-ink);font-size:19px}
+.app-menu-head strong{font:700 15px 'Space Grotesk',ui-sans-serif,system-ui,'Segoe UI',sans-serif;letter-spacing:.04em}
+.app-menu-close{margin-left:auto;width:32px;height:32px;border:1px solid var(--line-dark);border-radius:9px;background:var(--surface-raised);color:var(--text-on-raised);font-size:21px;line-height:1}
+.app-menu-actions{display:grid;gap:5px;padding-top:9px}
+.app-menu-action{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:43px;padding:8px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text-on-card);text-align:left;font:600 13px 'DM Sans',ui-sans-serif,system-ui,'Segoe UI',sans-serif;cursor:pointer}
+.app-menu-action>span:first-child{display:grid;place-items:center;width:24px;flex:0 0 24px;color:var(--green);font-size:18px}
+.app-menu-action:hover,.app-menu-action:focus-visible{background:var(--surface-raised);border-color:var(--line-dark);outline:none}
+.app-menu-chevron{margin-left:auto;color:var(--text-muted-card);font-size:20px}
+.app-menu .shop-button{height:43px;flex:initial;display:flex;justify-content:flex-start;box-shadow:none}
+.app-menu .shop-badge{top:10px;right:9px;border-color:var(--surface-modal)}
+.cue-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:23px}
+.cue-streak{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:4px 8px;border:1px solid color-mix(in srgb,var(--green) 68%,transparent);border-radius:8px;background:color-mix(in srgb,var(--green) 22%,var(--surface-card));color:var(--text-on-card);font:700 11px 'DM Mono',ui-monospace,'SFMono-Regular','Consolas',monospace;line-height:1;box-shadow:0 2px 0 color-mix(in srgb,var(--green) 28%,transparent)}
+.cue-streak[hidden]{display:none!important}
+.cue-streak-check{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--green);color:var(--accent-ink);font:800 11px 'DM Sans',ui-sans-serif,system-ui,'Segoe UI',sans-serif}
+@media(max-width:680px){.top{margin-bottom:12px}.app-menu{top:66px;left:14px}.app-menu-action{min-height:44px}}
