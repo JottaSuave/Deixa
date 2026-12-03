@@ -50,9 +50,9 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 :root[data-theme="premium-noir"] .card-art[data-art-index="3"]{background-image:url("../assets/premium-noir/noir-vigia.jpg")}
 :root[data-theme="premium-noir"] .card-art[data-art-index="4"]{background-image:url("../assets/premium-noir/noir-rosa.jpg")}
 :root[data-theme="premium-noir"] .card-art[data-art-index="5"]{background-image:url("../assets/premium-noir/noir-dueto.jpg")}
-:root[data-theme="premium-noir"] .card-art[data-art-index="6"]{background-image:url("../assets/premium-noir/noir-leque.jpg")}
-:root[data-theme="premium-noir"] .card-art[data-art-index="7"]{background-image:url("../assets/premium-noir/noir-rosa-perfil.jpg")}
-:root[data-theme="premium-noir"] .card-art[data-art-index="8"]{background-image:url("../assets/premium-noir/noir-voz.jpg")}
+:root[data-theme="premium-noir"] .card-art[data-art-index="6"]{background-image:url("../assets/premium-noir/noir-relogio.jpg")}
+:root[data-theme="premium-noir"] .card-art[data-art-index="7"]{background-image:url("../assets/premium-noir/noir-serpentina.jpg")}
+:root[data-theme="premium-noir"] .card-art[data-art-index="8"]{background-image:url("../assets/premium-noir/noir-ponte.jpg")}
 /* Molduras vetoriais Art Déco: recortes fixos nas quinas para não distorcer em telas estreitas. */
 :root[data-theme="premium-noir"] .arena:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;border:1px solid transparent;border-image-source:url("../assets/premium-noir/noir-background-frame.svg");border-image-slice:55;border-image-width:34px;border-image-repeat:stretch;opacity:.72}
 :root[data-theme="premium-noir"] .app{position:relative;z-index:1}
