@@ -47,5 +47,5 @@ O placar permanente é o total histórico em `deixa-earned-v1`. O saldo da loja 
 
 ## Tema Premium Noir
 
-O tema Premium Noir custa 1.500 fichas. Ele usa superfícies escuras com textura de veludo simulada em CSS, detalhes em prata fosca, nomes de personagens em fonte serifada elegante e controles de áudio minimalistas sem borda. As ilustrações art déco ocupam apenas o bloco de imagem do cartão; cada fala recebe uma das seis artes pelo seu índice no roteiro. Os arquivos locais ficam em `assets/premium-noir/` e não geram chamadas externas.
+O tema Premium Noir custa 1.500 fichas. Ele usa superfícies escuras com textura de veludo simulada em CSS, detalhes em prata fosca, nomes de personagens em fonte serifada elegante e controles de áudio minimalistas sem borda. As ilustrações art déco ocupam apenas o bloco de imagem do cartão; cada fala recebe uma das nove artes pelo seu índice no roteiro. Os arquivos locais ficam em `assets/premium-noir/` e não geram chamadas externas.
 A moldura externa envolve o painel de jogo; as molduras dos cartões são vetoriais (`noir-background-frame.svg` e `noir-card-frame.svg`), com quinas Art Déco fixas que preservam proporção no celular. As molduras ocupam apenas as bordas; o centro dos cartões permanece livre para leitura.
