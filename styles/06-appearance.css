@@ -99,4 +99,5 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 :root[data-theme="ostensivo"] .shop-button{border-color:#bfa866;background:#fffdf4;color:#35533a}
 :root[data-theme="ostensivo"] .shop-badge{background:#66866a;color:#fffdf5;border-color:#fffdf5}
 .swatch-ostensivo{--swatch:#fffdf7;--swatch-accent:#69896b;box-shadow:inset 0 0 0 1px #bea35d,inset 0 0 0 8px var(--swatch-accent)}
-@media(max-width:680px){:root[data-theme="ostensivo"] .arena{background-size:cover,420px 420px}:root[data-theme="ostensivo"] .card-inner:after{border-image-width:11px}}
+@media(min-width:681px) and (max-width:900px){:root[data-theme="ostensivo"] .arena:after{background-image:url("../assets/ostensivo/ostensivo-arena-frame-tablet.png");opacity:.56}}
+@media(max-width:680px){:root[data-theme="ostensivo"] .arena{background-size:cover,420px 420px}:root[data-theme="ostensivo"] .arena:after{background-image:url("../assets/ostensivo/ostensivo-arena-frame-mobile.png");opacity:.44}:root[data-theme="ostensivo"] .card-inner:after{border-image-width:11px}}
