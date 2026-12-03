@@ -81,3 +81,6 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 .cue-streak[hidden]{display:none!important}
 .cue-streak-check{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--green);color:var(--accent-ink);font:800 11px 'DM Sans',ui-sans-serif,system-ui,'Segoe UI',sans-serif}
 @media(max-width:680px){.top{margin-bottom:12px}.app-menu{top:66px;left:14px}.app-menu-action{min-height:44px}}
+
+:root[data-theme="premium-noir"] .arena{background-color:#101315;background-image:linear-gradient(135deg,#0d0f1166,#10131573 55%,#0b0e1066),url("../assets/premium-noir/noir-arena-marble.jpg");background-size:cover,640px 640px;background-position:center,center;background-repeat:no-repeat,repeat}
+@media(max-width:680px){:root[data-theme="premium-noir"] .arena{background-size:cover,440px 440px}}
