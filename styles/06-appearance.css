@@ -50,3 +50,7 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 :root[data-theme="premium-noir"] .card-art[data-art-index="3"]{background-image:url("../assets/premium-noir/noir-vigia.jpg")}
 :root[data-theme="premium-noir"] .card-art[data-art-index="4"]{background-image:url("../assets/premium-noir/noir-rosa.jpg")}
 :root[data-theme="premium-noir"] .card-art[data-art-index="5"]{background-image:url("../assets/premium-noir/noir-dueto.jpg")}
+/* Molduras vetoriais Art Déco: recortes fixos nas quinas para não distorcer em telas estreitas. */
+:root[data-theme="premium-noir"] body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;border:1px solid transparent;border-image-source:url("../assets/premium-noir/noir-background-frame.svg");border-image-slice:55;border-image-width:34px;border-image-repeat:stretch;opacity:.6}
+:root[data-theme="premium-noir"] .app{position:relative;z-index:1}
+:root[data-theme="premium-noir"] .card-inner:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:1px solid transparent;border-image-source:url("../assets/premium-noir/noir-card-frame.svg");border-image-slice:32;border-image-width:8px;border-image-repeat:stretch;opacity:.92}
