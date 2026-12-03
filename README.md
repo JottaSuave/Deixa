@@ -53,4 +53,4 @@ O painel do jogo usa a textura `noir-arena-marble.jpg`: mármore escuro com tram
 
 ## Tema Ostensivo
 
-O tema Ostensivo custa 2.000 fichas. A primeira fase visual usa base branca, acentos verdes e dourados, aquarela clara no painel de jogo e molduras Art Nouveau com conchas, corais e formas marinhas. Ilustrações, tipografia e ícones próprios ficam para uma fase posterior.
+O tema Ostensivo custa 2.000 fichas. A primeira fase visual usa base branca, acentos verdes e dourados, aquarela clara no painel de jogo e molduras Art Nouveau com conchas, corais e formas marinhas. Ornamentos Art Déco em dourado alto-relevo avançam das laterais para dentro da arena, preservando o centro para o jogo. Ilustrações, tipografia e ícones próprios ficam para uma fase posterior.
