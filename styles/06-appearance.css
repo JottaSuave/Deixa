@@ -94,6 +94,11 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 :root[data-theme="ostensivo"] .cards .answer-card .card-inner,:root[data-theme="ostensivo"] .previous-round-popup .answer-card .card-inner{isolation:isolate}
 :root[data-theme="ostensivo"] .card-inner:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:1px solid transparent;border-image-source:url("../assets/ostensivo/ostensivo-card-frame.png");border-image-slice:160;border-image-width:14px;border-image-repeat:stretch;opacity:.82}
 :root[data-theme="ostensivo"] .card-art{border:1px solid #c4b274}
+:root[data-theme="ostensivo"] .card-art{background-size:cover;background-position:center;background-repeat:no-repeat;filter:none}
+:root[data-theme="ostensivo"] .card-art[data-art-index="0"]{background-image:url("../assets/ostensivo/ostensivo-art-01-cavaleiro-marinho.jpg")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="1"]{background-image:url("../assets/ostensivo/ostensivo-art-02-cardume.jpg")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="2"]{background-image:url("../assets/ostensivo/ostensivo-art-03-luar.jpg")}
+:root[data-theme="ostensivo"] .card-art .card-noise,:root[data-theme="ostensivo"] .card-art .card-art-glyph{display:none}
 :root[data-theme="ostensivo"] .card-speaker{color:#324b38}
 :root[data-theme="ostensivo"] .scorebar{border-color:#bca66358}
 :root[data-theme="ostensivo"] .shop-button{border-color:#bfa866;background:#fffdf4;color:#35533a}
