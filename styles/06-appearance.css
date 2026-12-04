@@ -98,6 +98,9 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 :root[data-theme="ostensivo"] .card-art[data-art-index="0"]{background-image:url("../assets/ostensivo/ostensivo-art-01-cavaleiro-marinho.jpg")}
 :root[data-theme="ostensivo"] .card-art[data-art-index="1"]{background-image:url("../assets/ostensivo/ostensivo-art-02-cardume.jpg")}
 :root[data-theme="ostensivo"] .card-art[data-art-index="2"]{background-image:url("../assets/ostensivo/ostensivo-art-03-luar.jpg")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="3"]{background-image:url("../assets/ostensivo/ostensivo-art-04-farol.png")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="4"]{background-image:url("../assets/ostensivo/ostensivo-art-05-roseira.png")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="5"]{background-image:url("../assets/ostensivo/ostensivo-art-06-ophelia.png")}
 :root[data-theme="ostensivo"] .card-art .card-noise,:root[data-theme="ostensivo"] .card-art .card-art-glyph{display:none}
 :root[data-theme="ostensivo"] .card-speaker{color:#324b38}
 :root[data-theme="ostensivo"] .scorebar{border-color:#bca66358}
