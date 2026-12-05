@@ -53,6 +53,9 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 :root[data-theme="premium-noir"] .card-art[data-art-index="6"]{background-image:url("../assets/premium-noir/noir-relogio.jpg")}
 :root[data-theme="premium-noir"] .card-art[data-art-index="7"]{background-image:url("../assets/premium-noir/noir-serpentina.jpg")}
 :root[data-theme="premium-noir"] .card-art[data-art-index="8"]{background-image:url("../assets/premium-noir/noir-ponte.jpg")}
+:root[data-theme="premium-noir"] .card-art[data-art-index="9"]{background-image:url("../assets/premium-noir/noir-presenca.jpg")}
+:root[data-theme="premium-noir"] .card-art[data-art-index="10"]{background-image:url("../assets/premium-noir/noir-enigma.jpg")}
+:root[data-theme="premium-noir"] .card-art[data-art-index="11"]{background-image:url("../assets/premium-noir/noir-ritmo.jpg")}
 /* Molduras vetoriais Art Déco: recortes fixos nas quinas para não distorcer em telas estreitas. */
 :root[data-theme="premium-noir"] .arena:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;border:1px solid transparent;border-image-source:url("../assets/premium-noir/noir-background-frame.svg");border-image-slice:55;border-image-width:34px;border-image-repeat:stretch;opacity:.72}
 :root[data-theme="premium-noir"] .app{position:relative;z-index:1}
@@ -101,6 +104,12 @@ body{background-color:var(--paper);background-image:var(--texture-page);backgrou
 :root[data-theme="ostensivo"] .card-art[data-art-index="3"]{background-image:url("../assets/ostensivo/ostensivo-art-04-farol.jpg")}
 :root[data-theme="ostensivo"] .card-art[data-art-index="4"]{background-image:url("../assets/ostensivo/ostensivo-art-05-roseira.jpg")}
 :root[data-theme="ostensivo"] .card-art[data-art-index="5"]{background-image:url("../assets/ostensivo/ostensivo-art-06-ophelia.jpg")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="6"]{background-image:url("../assets/ostensivo/ostensivo-art-07-ave.png")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="7"]{background-image:url("../assets/ostensivo/ostensivo-art-08-patibulo.png")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="8"]{background-image:url("../assets/ostensivo/ostensivo-art-09-cabare.png")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="9"]{background-image:url("../assets/ostensivo/ostensivo-art-10-fitas-chapeu.png")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="10"]{background-image:url("../assets/ostensivo/ostensivo-art-11-tapete-floral.png")}
+:root[data-theme="ostensivo"] .card-art[data-art-index="11"]{background-image:url("../assets/ostensivo/ostensivo-art-12-garotos-lanternas.png")}
 :root[data-theme="ostensivo"] .card-art .card-noise,:root[data-theme="ostensivo"] .card-art .card-art-glyph{display:none}
 :root[data-theme="ostensivo"] .card-speaker{color:#324b38}
 :root[data-theme="ostensivo"] .scorebar{border-color:#bca66358}
