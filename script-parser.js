@@ -4,7 +4,7 @@ window.parseScriptText = function parseScriptText(raw, options = {}) {
   const profileId = options.profileId || profiles.defaultProfileId;
   const profile = profiles.profiles?.[profileId] || {};
   if (options.profileId && !profiles.profiles?.[profileId]) throw new Error(`Perfil de leitura não registrado: ${profileId}.`);
-  const input = String(raw || '').replace(/\r/g, '').split('\n');
+  const input = String(raw || '').replace(/\r/g, '').replace(/^(\d+)\.(?=\S)/gm, '$1. ').split('\n');
   const rows = input.map((text, index) => ({ text, trim: text.trim(), index })).filter(row => row.trim);
   if (!rows.length) throw new Error('O arquivo não contém texto de roteiro.');
   const normalize = value => String(value || '').normalize('NFC').replace(/\s+/g, ' ').trim();
@@ -45,10 +45,20 @@ window.parseScriptText = function parseScriptText(raw, options = {}) {
   const candidates = new Set(known);
   const firstScene = rows.findIndex(row => sceneRe.test(row.trim));
   const meaningful = firstScene >= 0 ? rows.slice(firstScene) : rows;
+  for (let i = 0; i < meaningful.length - 1; i++) {
+    for (const rule of profile.speakerContinuationFragments || []) {
+      const prefix = upper(rule.prefix), continuation = upper(rule.continuation), current = upper(meaningful[i].trim), next = upper(meaningful[i + 1].trim);
+      if (!current.startsWith(prefix) || current.length === prefix.length || !next.startsWith(continuation)) continue;
+      const remainder = meaningful[i].trim.slice(rule.prefix.length);
+      meaningful[i].trim = rule.kind === 'full-name' ? `${rule.prefix} ${rule.continuation}${remainder}` : `${rule.prefix} ${remainder}`;
+      meaningful[i + 1].trim = meaningful[i + 1].trim.slice(rule.continuation.length).trim();
+      break;
+    }
+  }
   for (const row of meaningful) {
     const text = row.trim, matched = text.match(dashRe) || text.match(colonRe);
     if (matched) candidates.add(canonicalSpeaker(matched[1]));
-    if (text.length <= 48 && upperLine.test(text) && !/[.!?]/.test(text) && !sceneRe.test(text) && !momentRe.test(text)) candidates.add(canonicalSpeaker(text));
+    if (!profile.strictCastList && text.length <= 48 && upperLine.test(text) && !/[.!?]/.test(text) && !sceneRe.test(text) && !momentRe.test(text)) candidates.add(canonicalSpeaker(text));
   }
   const names = [...candidates].sort((a, b) => b.length - a.length);
   const repairedMeaningful = [];
@@ -123,12 +133,17 @@ window.parseScriptText = function parseScriptText(raw, options = {}) {
     if (/^[([{].*[)\]}]$/.test(text) || /^\*.*\*$/.test(text)) { push('rubric', text.replace(/^[([{*]|[)\]}*]$/g, '')); speaker = null; currentLine = null; continue; }
     let inlineSpeaker = null;
     for (const rule of profile.inlineSpeakerLabels || []) {
-      const found = text.match(new RegExp('^' + escapeRegex(rule.label) + '\\s+(.+)$', 'i'));
+      const labelPattern = profile.allowAttachedSpeakerNames ? '(?:\\s+|(?=[A-ZÀ-Ý]))' : '\\s+';
+      const found = text.match(new RegExp('^' + escapeRegex(rule.label) + labelPattern + '(.+)$', 'i'));
       const canonical = canonicalSpeaker(rule.canonical);
       if (found && (known.has(canonical) || !known.size)) { inlineSpeaker = { speaker: canonical, text: found[1] }; break; }
     }
     if (inlineSpeaker) { speaker = inlineSpeaker.speaker; known.add(speaker); push('dialogue', inlineSpeaker.text, speaker); continue; }
     if (isRubric(text)) { push('rubric', text); speaker = null; currentLine = null; continue; }
+    if (profile.allowAttachedSpeakerNames) {
+      const attached = names.find(name => known.has(name) && text.startsWith(name) && /^[A-ZÀ-Ý]/.test(text.slice(name.length)));
+      if (attached) { speaker = attached; known.add(speaker); push('dialogue', text.slice(attached.length), speaker); continue; }
+    }
     let m = text.match(dashRe) || text.match(colonRe);
     if (m && (!known.size || known.has(canonicalSpeaker(m[1])))) {
       speaker = canonicalSpeaker(m[1]); known.add(speaker); push('dialogue', m[2], speaker); continue;
@@ -140,7 +155,11 @@ window.parseScriptText = function parseScriptText(raw, options = {}) {
       if (known.size && !known.has(name)) continue;
       const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const re = new RegExp('^' + escaped + '\\s+(.+)$', 'u');
+      // Attached labels are uppercase in the source (e.g. "A MÃEO texto").
+      // Do not treat ordinary sentence starts such as "Maldoror foi..." as
+      // a speaker change just because the cast contains MALDOROR.
       const found = re.exec(upper(text));
+      if (found && text.slice(0, name.length) !== name) continue;
       if (found) { prefix = { name, text: normalize(text.slice(name.length)) }; break; }
     }
     if (prefix) { speaker = prefix.name; known.add(speaker); push('dialogue', prefix.text, speaker); continue; }

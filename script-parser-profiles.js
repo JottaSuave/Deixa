@@ -19,11 +19,17 @@ window.SCRIPT_PARSER_PROFILES = {
       inlineSpeakerLabels: [
         { label: 'PUXADOR', canonical: 'PUXADOR DE SAMBA' }
       ],
+      allowAttachedSpeakerNames: true,
+      speakerContinuationFragments: [
+        { prefix: 'PUXADOR', continuation: 'DE SAMBA', kind: 'alias' },
+        { prefix: 'A VENDEDORA', continuation: 'AMBULANTE', kind: 'full-name' }
+      ],
       multiwordSpeakerExamples: [
         'PUXADOR DE SAMBA',
         'ALGUÉM QUE IA PASSANDO'
       ],
       wrappedSpeakerNamesFromCastList: true,
+      strictCastList: true,
       carryUnlabelledContinuation: true,
       rubricLabelPattern: '^R[ÚU]BRICA:',
       columnLayoutTitlePattern: 'RETRATO[- ]FALADO',
